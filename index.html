@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Gents Place - Specialist Directory</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+            color: #2c2c2a;
+            padding: 2rem 1rem;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #3c3489;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: #1a1a1a;
+            font-weight: 600;
+        }
+
+        .header p {
+            font-size: 1rem;
+            color: #5f5e5a;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .search-section {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .search-box {
+            margin-bottom: 1rem;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #3c3489;
+            box-shadow: 0 0 0 3px rgba(60, 52, 137, 0.1);
+        }
+
+        .filters {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+        }
+
+        select, button {
+            padding: 8px 12px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        select:focus, button:focus {
+            outline: none;
+            border-color: #3c3489;
+        }
+
+        button {
+            background: white;
+            color: #5f5e5a;
+            font-weight: 500;
+        }
+
+        button:hover {
+            background: #f5f5f5;
+            border-color: #3c3489;
+        }
+
+        .results-count {
+            font-size: 0.95rem;
+            color: #5f5e5a;
+            margin-bottom: 1.5rem;
+        }
+
+        .specialists-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 2rem;
+        }
+
+        .specialist-card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .specialist-card:hover {
+            border-color: #3c3489;
+            box-shadow: 0 8px 24px rgba(60, 52, 137, 0.12);
+            transform: translateY(-2px);
+        }
+
+        .card-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 0.25rem;
+        }
+
+        .card-role {
+            font-size: 0.9rem;
+            color: #5f5e5a;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .card-section {
+            border-bottom: 1px solid #e0e0e0;
+            padding-bottom: 1rem;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: #5f5e5a;
+        }
+
+        .card-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .card-info {
+            margin-bottom: 0.5rem;
+        }
+
+        .card-info i {
+            color: #3c3489;
+            margin-right: 0.5rem;
+            width: 16px;
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #5f5e5a;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 0.5rem;
+        }
+
+        .tag {
+            background: #f5f5f5;
+            color: #5f5e5a;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            border: 0.5px solid #e0e0e0;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 2rem;
+            color: #5f5e5a;
+        }
+
+        .no-results p {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .filters {
+                grid-template-columns: 1fr;
+            }
+
+            .specialists-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">✦ THE GENTS PLACE</div>
+            <h1>Find Your Specialist</h1>
+            <p>Browse our expert team across all locations</p>
+        </div>
+
+        <div class="search-section">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search by name or location...">
+            </div>
+            <div class="filters">
+                <select id="locationFilter">
+                    <option value="">All locations</option>
+                </select>
+                <select id="serviceFilter">
+                    <option value="">All services</option>
+                </select>
+                <select id="hairTypeFilter">
+                    <option value="">All hair types</option>
+                </select>
+                <select id="languageFilter">
+                    <option value="">All languages</option>
+                </select>
+                <button onclick="resetFilters()">Clear filters</button>
+            </div>
+        </div>
+
+        <div class="results-count">
+            Showing <span id="resultsCount">0</span> specialist(s)
+        </div>
+
+        <div class="specialists-grid" id="specialistsGrid">
+            <!-- Populated by JavaScript -->
+        </div>
+    </div>
+
+    <script>
+        // ===== EDIT YOUR TEAM DATA HERE =====
+        const specialists = [
+            {
+                id: 1,
+                name: "Ashley Arias",
+                role: "Grooming Specialist",
+                location: "Las Vegas",
+                experience: "10.5 years",
+                services: ["Fades", "Tapers", "Long hair cuts", "Beard trims", "Facials", "Scalp massages"],
+                hairTypes: ["Straight", "Wavy", "Curly"],
+                languages: ["English", "Spanish"],
+                style: "Talkative and engaging, yet focused"
+            },
+            {
+                id: 2,
+                name: "Erin Johnson",
+                role: "Grooming Specialist",
+                location: "Bentonville - Walton Blvd",
+                experience: "7 years 8 months",
+                services: ["Bald fades", "Taper fades", "Fades", "Kids cuts", "Color", "Facials", "Hand/foot repairs"],
+                hairTypes: ["Straight", "Wavy", "Curly"],
+                languages: ["English"],
+                style: "Balanced and personable, focused on perfecting cuts"
+            },
+            {
+                id: 3,
+                name: "Macy Nickel",
+                role: "Grooming Specialist",
+                location: "Frisco",
+                experience: "4.5 years",
+                services: ["Burst fades", "Bald fades", "Modern mullets", "Trendy styles", "Beard trims", "Facials", "Hand/foot repair"],
+                hairTypes: ["Straight", "Wavy", "Curly", "Coarse", "Fine", "Thin", "Thick"],
+                languages: ["English"],
+                style: "Adaptable - talkative or quiet based on guest needs"
+            },
+            {
+                id: 4,
+                name: "Mia Gutierrez",
+                role: "Grooming Specialist",
+                location: "Fort Worth",
+                experience: "12 years",
+                services: ["Transformation styles", "Hot towel shaves", "Color treatments", "Scalp treatments", "Facials", "Waxing", "Massage"],
+                hairTypes: ["Straight", "Wavy", "Curly", "Textured", "Some ethnic hair"],
+                languages: ["English"],
+                style: "Talkative and engaging, adapts to guest energy"
+            },
+            {
+                id: 5,
+                name: "Quinton Haddock",
+                role: "Barber",
+                location: "Bentonville - Walmart Campus",
+                experience: "9 months",
+                services: ["Fades", "Razor shaves", "Head shaves", "Beard trims", "Color", "Waxing"],
+                hairTypes: ["Straight", "Wavy", "Curly", "Textured"],
+                languages: ["English"],
+                style: "Matches the room - adaptable energy"
+            },
+            {
+                id: 6,
+                name: "Russell Stephens",
+                role: "Barber",
+                location: "San Antonio",
+                experience: "16 years",
+                services: ["Fades", "Taper fades", "Business cuts", "Kids cuts", "Razor cuts", "Beard trims", "Hot towel shaves"],
+                hairTypes: ["Straight", "Wavy", "Curly", "Textured", "Ethnic hair"],
+                languages: ["English"],
+                style: "Engaging and conversational"
+            }
+        ];
+
+        let filters = {
+            search: "",
+            location: "",
+            service: "",
+            hairType: "",
+            language: ""
+        };
+
+        function initializeFilters() {
+            const locations = [...new Set(specialists.map(s => s.location))].sort();
+            const services = [...new Set(specialists.flatMap(s => s.services))].sort();
+            const hairTypes = [...new Set(specialists.flatMap(s => s.hairTypes))].sort();
+            const languages = [...new Set(specialists.flatMap(s => s.languages))].sort();
+
+            const locationSelect = document.getElementById("locationFilter");
+            const serviceSelect = document.getElementById("serviceFilter");
+            const hairTypeSelect = document.getElementById("hairTypeFilter");
+            const languageSelect = document.getElementById("languageFilter");
+
+            locations.forEach(loc => {
+                const option = document.createElement("option");
+                option.value = loc;
+                option.textContent = loc;
+                locationSelect.appendChild(option);
+            });
+
+            services.forEach(service => {
+                const option = document.createElement("option");
+                option.value = service;
+                option.textContent = service;
+                serviceSelect.appendChild(option);
+            });
+
+            hairTypes.forEach(type => {
+                const option = document.createElement("option");
+                option.value = type;
+                option.textContent = type;
+                hairTypeSelect.appendChild(option);
+            });
+
+            languages.forEach(lang => {
+                const option = document.createElement("option");
+                option.value = lang;
+                option.textContent = lang;
+                languageSelect.appendChild(option);
+            });
+
+            document.getElementById("searchInput").addEventListener("input", (e) => {
+                filters.search = e.target.value.toLowerCase();
+                render();
+            });
+
+            locationSelect.addEventListener("change", (e) => {
+                filters.location = e.target.value;
+                render();
+            });
+
+            serviceSelect.addEventListener("change", (e) => {
+                filters.service = e.target.value;
+                render();
+            });
+
+            hairTypeSelect.addEventListener("change", (e) => {
+                filters.hairType = e.target.value;
+                render();
+            });
+
+            languageSelect.addEventListener("change", (e) => {
+                filters.language = e.target.value;
+                render();
+            });
+        }
+
+        function filterSpecialists() {
+            return specialists.filter(specialist => {
+                const matchesSearch = specialist.name.toLowerCase().includes(filters.search) ||
+                                     specialist.location.toLowerCase().includes(filters.search);
+                const matchesLocation = !filters.location || specialist.location === filters.location;
+                const matchesService = !filters.service || specialist.services.includes(filters.service);
+                const matchesHairType = !filters.hairType || specialist.hairTypes.includes(filters.hairType);
+                const matchesLanguage = !filters.language || specialist.languages.includes(filters.language);
+
+                return matchesSearch && matchesLocation && matchesService && matchesHairType && matchesLanguage;
+            });
+        }
+
+        function render() {
+            const filtered = filterSpecialists();
+            const grid = document.getElementById("specialistsGrid");
+            const count = document.getElementById("resultsCount");
+
+            count.textContent = filtered.length;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 2rem;">
+                        <p style="color: #5f5e5a; font-size: 1rem; margin-bottom: 1rem;">No specialists found matching your criteria.</p>
+                        <button onclick="resetFilters()" style="padding: 10px 20px; background: #3c3489; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 500;">Clear all filters</button>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(specialist => `
+                <div class="specialist-card">
+                    <div class="card-name">${specialist.name}</div>
+                    <div class="card-role">${specialist.role}</div>
+                    
+                    <div class="card-section">
+                        <div class="card-info">
+                            <i class="fas fa-map-marker-alt"></i>
+                            ${specialist.location}
+                        </div>
+                        <div class="card-info">
+                            <i class="fas fa-briefcase"></i>
+                            ${specialist.experience}
+                        </div>
+                    </div>
+
+                    <div class="card-section">
+                        <div class="section-label">Services</div>
+                        <div class="tags">
+                            ${specialist.services.slice(0, 3).map(s => `<span class="tag">${s}</span>`).join("")}
+                            ${specialist.services.length > 3 ? `<span class="tag">+${specialist.services.length - 3} more</span>` : ""}
+                        </div>
+                    </div>
+
+                    <div class="card-section">
+                        <div class="section-label">Hair types</div>
+                        <div>${specialist.hairTypes.join(", ")}</div>
+                    </div>
+
+                    <div class="card-section">
+                        <div class="section-label">Languages</div>
+                        <div>${specialist.languages.join(", ")}</div>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function resetFilters() {
+            filters = { search: "", location: "", service: "", hairType: "", language: "" };
+            document.getElementById("searchInput").value = "";
+            document.getElementById("locationFilter").value = "";
+            document.getElementById("serviceFilter").value = "";
+            document.getElementById("hairTypeFilter").value = "";
+            document.getElementById("languageFilter").value = "";
+            render();
+        }
+
+        // Initialize on page load
+        initializeFilters();
+        render();
+    </script>
+</body>
+</html>
